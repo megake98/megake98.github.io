@@ -561,6 +561,15 @@
       "url": "papers/qwen-image-flash-2026/index.html"
     },
     {
+      "id": "papers/qwen-image-hd-2026",
+      "type": "paper",
+      "slug": "qwen-image-hd-2026",
+      "title": "Qwen-Image-HD：把 4K 图拆成 16 块 1K 逐块生成，用一张缩略图记住全局",
+      "date": "2026-11-24",
+      "tldr": "Qwen 团队（通讯作者 Chenfei Wu）的 4K 文生图工作（arXiv 2611.32736）。要解决的问题是：Qwen-Image 2.0 原生只到 2K，直接在整张 4K 图上微调，每步要处理 65,536 个图像 token，单步 41.5 秒，而且草地、山林这类细纹理上会出现重复条纹。做法是把 4096² 的画布切成 4×4 共 16 块，从左上到右下逐块生成 1K 的块。每块看三样东西：上方和左方邻块紧贴边界的 256 像素窄条（高清细节），一张 1024² 的「历史缩略图」（已生成部分缩小 4 倍贴进去，没生成的地方留白），以及写明「第几行第几列」的文本。三者用同一套画布坐标的 RoPE 对齐：块内坐标步长 1，缩略图步长 4。这样每次调用最多 10,240 个图像 token，而且和画布多大无关。推理时还可以把同一条反对角线上的块分到多张卡上并行（Wavefront）。\n报告的结果：Qwen-Image-Bench 4K 综合分 59.44，同底座整图微调（SFT）58.27，FLUX-3-Image-Klein-Base 57.69。训练算力 750 对 2,350 EFLOPs，条纹指标 NSE 0.0124 对 0.0316，人评「细节清晰度」68.3% 对 7.2%。\n这些结论要打折扣。（1）Q-Judger 官方评测脚本 judge.py 会把边长超过 1024 的图先缩成 1024² 再交给评委模型，所以 4K 细节评委看不到：去掉邻块后图上有明显的十字接缝，「真实感」分却只掉 0.19。（2）对 FLUX 的领先大半来自底座：同底座 SFT 本身已经比 FLUX 高 0.58，方法本身的贡献是 +1.17，而且只跑了一个种子，没有方差。（3）条纹优势从训练第一个检查点起就有（NSE 0.015 对 0.039），来源是「在底座原生尺度上生成」，和双尺度历史的设计关系不大；SFT 的 NSE 在最后一段还在快速下降。（4）推理并不省：每张图实际处理 155,648 个 token，是整图的 2.4 倍，单卡 520 秒对 660 秒；Wavefront 4 卡 139 秒，但每 GPU 小时出图 6.45 张，比单卡逐块的 6.92 张还少。（5）「缩略图加坐标放大」和 Scale-DiT（2025-10）的「低清引导图加位置缩放 ρ=4」几乎同构，论文没有引用也没有比较；「先出完整草图、再并行画块」和「2K 生成加超分」两条基线也都没做。没有代码，没有权重。\n",
+      "url": "papers/qwen-image-hd-2026/index.html"
+    },
+    {
       "id": "papers/raw-degradation-sr-2026",
       "type": "paper",
       "slug": "raw-degradation-sr-2026",
@@ -3614,6 +3623,38 @@
       "url": "concepts/teacher-student.html"
     },
     {
+      "id": "concepts/high-resolution-generation",
+      "type": "concept",
+      "slug": "high-resolution-generation",
+      "name": "high-resolution-generation",
+      "has_file": false,
+      "url": "concepts/high-resolution-generation.html"
+    },
+    {
+      "id": "concepts/ultra-high-resolution",
+      "type": "concept",
+      "slug": "ultra-high-resolution",
+      "name": "ultra-high-resolution",
+      "has_file": false,
+      "url": "concepts/ultra-high-resolution.html"
+    },
+    {
+      "id": "concepts/autoregressive",
+      "type": "concept",
+      "slug": "autoregressive",
+      "name": "autoregressive",
+      "has_file": false,
+      "url": "concepts/autoregressive.html"
+    },
+    {
+      "id": "repos/QwenLM/Qwen-Image-Bench",
+      "type": "repo",
+      "url": "https://github.com/QwenLM/Qwen-Image-Bench",
+      "host": "github.com",
+      "owner": "QwenLM",
+      "name": "Qwen-Image-Bench"
+    },
+    {
       "id": "concepts/psf-calibration",
       "type": "concept",
       "slug": "psf-calibration",
@@ -3878,14 +3919,6 @@
       "url": "concepts/window-attention.html"
     },
     {
-      "id": "concepts/high-resolution-generation",
-      "type": "concept",
-      "slug": "high-resolution-generation",
-      "name": "high-resolution-generation",
-      "has_file": false,
-      "url": "concepts/high-resolution-generation.html"
-    },
-    {
       "id": "repos/PeterYYZhang/UltraImageGen",
       "type": "repo",
       "url": "https://github.com/PeterYYZhang/UltraImageGen",
@@ -3956,14 +3989,6 @@
       "name": "video",
       "has_file": false,
       "url": "concepts/video.html"
-    },
-    {
-      "id": "concepts/autoregressive",
-      "type": "concept",
-      "slug": "autoregressive",
-      "name": "autoregressive",
-      "has_file": false,
-      "url": "concepts/autoregressive.html"
     },
     {
       "id": "concepts/self-play",
@@ -5014,14 +5039,6 @@
       "name": "ELIR"
     },
     {
-      "id": "concepts/ultra-high-resolution",
-      "type": "concept",
-      "slug": "ultra-high-resolution",
-      "name": "ultra-high-resolution",
-      "has_file": false,
-      "url": "concepts/ultra-high-resolution.html"
-    },
-    {
       "id": "concepts/training-free-upsampling",
       "type": "concept",
       "slug": "training-free-upsampling",
@@ -5363,12 +5380,12 @@
     },
     {
       "from": "papers/c5-2020",
-      "to": "papers/unprocessing-2018",
+      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
       "from": "papers/c5-2020",
-      "to": "papers/pynet-2020",
+      "to": "papers/unprocessing-2018",
       "kind": "cites"
     },
     {
@@ -5428,17 +5445,17 @@
     },
     {
       "from": "papers/colt-2026",
-      "to": "papers/dapo-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/colt-2026",
       "to": "papers/thinking-visual-primitives-2026",
       "kind": "cites"
     },
     {
       "from": "papers/colt-2026",
       "to": "papers/rls-razor-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/colt-2026",
+      "to": "papers/dapo-2025",
       "kind": "cites"
     },
     {
@@ -5493,12 +5510,12 @@
     },
     {
       "from": "papers/context-scaling-2026",
-      "to": "papers/flow-opd-2026",
+      "to": "papers/d-opsd-2026",
       "kind": "cites"
     },
     {
       "from": "papers/context-scaling-2026",
-      "to": "papers/d-opsd-2026",
+      "to": "papers/flow-opd-2026",
       "kind": "cites"
     },
     {
@@ -5653,12 +5670,12 @@
     },
     {
       "from": "papers/dataevolver-2026",
-      "to": "papers/awm-2025",
+      "to": "papers/ggt-100k-2026",
       "kind": "cites"
     },
     {
       "from": "papers/dataevolver-2026",
-      "to": "papers/ggt-100k-2026",
+      "to": "papers/awm-2025",
       "kind": "cites"
     },
     {
@@ -5733,17 +5750,7 @@
     },
     {
       "from": "papers/diffraw-2024",
-      "to": "papers/omgsr-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/diffraw-2024",
       "to": "papers/oftsr-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/diffraw-2024",
-      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -5753,12 +5760,22 @@
     },
     {
       "from": "papers/diffraw-2024",
+      "to": "papers/ispdiffuser-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/diffraw-2024",
+      "to": "papers/omgsr-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/diffraw-2024",
       "to": "tutorials/diffusion-sr-2021",
       "kind": "cites"
     },
     {
       "from": "papers/diffraw-2024",
-      "to": "papers/ispdiffuser-2025",
+      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -5798,12 +5815,12 @@
     },
     {
       "from": "papers/diffusion-opd-2026",
-      "to": "papers/dapo-2025",
+      "to": "papers/awm-2025",
       "kind": "cites"
     },
     {
       "from": "papers/diffusion-opd-2026",
-      "to": "papers/flow-opd-2026",
+      "to": "papers/dapo-2025",
       "kind": "cites"
     },
     {
@@ -5813,7 +5830,7 @@
     },
     {
       "from": "papers/diffusion-opd-2026",
-      "to": "papers/awm-2025",
+      "to": "papers/flow-opd-2026",
       "kind": "cites"
     },
     {
@@ -5868,12 +5885,12 @@
     },
     {
       "from": "papers/dped-2017",
-      "to": "papers/pynet-2020",
+      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
       "from": "papers/dped-2017",
-      "to": "papers/zoom-to-learn-2019",
+      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -5973,7 +5990,7 @@
     },
     {
       "from": "papers/edit-aware-raw-2025",
-      "to": "papers/unprocessing-2018",
+      "to": "papers/raw-flow-2026",
       "kind": "cites"
     },
     {
@@ -5983,17 +6000,17 @@
     },
     {
       "from": "papers/edit-aware-raw-2025",
-      "to": "papers/raw-diffusion-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/edit-aware-raw-2025",
-      "to": "papers/raw-flow-2026",
+      "to": "papers/unprocessing-2018",
       "kind": "cites"
     },
     {
       "from": "papers/edit-aware-raw-2025",
       "to": "papers/rawgen-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/edit-aware-raw-2025",
+      "to": "papers/raw-diffusion-2024",
       "kind": "cites"
     },
     {
@@ -6043,12 +6060,12 @@
     },
     {
       "from": "papers/f-loss-2026",
-      "to": "papers/asymflow-2026",
+      "to": "papers/latent-to-pixel-2026",
       "kind": "cites"
     },
     {
       "from": "papers/f-loss-2026",
-      "to": "papers/pixrestore-2026",
+      "to": "papers/asymflow-2026",
       "kind": "cites"
     },
     {
@@ -6058,7 +6075,7 @@
     },
     {
       "from": "papers/f-loss-2026",
-      "to": "papers/latent-to-pixel-2026",
+      "to": "papers/pixrestore-2026",
       "kind": "cites"
     },
     {
@@ -6103,12 +6120,12 @@
     },
     {
       "from": "papers/ferret-2023",
-      "to": "papers/q-ground-2024",
+      "to": "tutorials/vlm-grounding-2025",
       "kind": "cites"
     },
     {
       "from": "papers/ferret-2023",
-      "to": "tutorials/vlm-grounding-2025",
+      "to": "papers/q-ground-2024",
       "kind": "cites"
     },
     {
@@ -6253,12 +6270,12 @@
     },
     {
       "from": "papers/flowinone-2026",
-      "to": "papers/asymflow-2026",
+      "to": "papers/boogu-image-2026",
       "kind": "cites"
     },
     {
       "from": "papers/flowinone-2026",
-      "to": "papers/boogu-image-2026",
+      "to": "papers/asymflow-2026",
       "kind": "cites"
     },
     {
@@ -6458,17 +6475,12 @@
     },
     {
       "from": "papers/i1-2026",
+      "to": "papers/krea-2-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/i1-2026",
       "to": "papers/boogu-image-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/i1-2026",
-      "to": "papers/qwen-image-2-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/i1-2026",
-      "to": "papers/flow-opd-2026",
       "kind": "cites"
     },
     {
@@ -6478,7 +6490,12 @@
     },
     {
       "from": "papers/i1-2026",
-      "to": "papers/krea-2-2026",
+      "to": "papers/flow-opd-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/i1-2026",
+      "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
@@ -6533,7 +6550,7 @@
     },
     {
       "from": "papers/ideogram-4-2026",
-      "to": "papers/rep-forcing-2026",
+      "to": "papers/diffusion-opd-2026",
       "kind": "cites"
     },
     {
@@ -6543,17 +6560,17 @@
     },
     {
       "from": "papers/ideogram-4-2026",
-      "to": "papers/diffusion-opd-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ideogram-4-2026",
-      "to": "papers/qwen-image-2-2026",
+      "to": "papers/rep-forcing-2026",
       "kind": "cites"
     },
     {
       "from": "papers/ideogram-4-2026",
       "to": "papers/flow-opd-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ideogram-4-2026",
+      "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
@@ -6603,12 +6620,12 @@
     },
     {
       "from": "papers/ispdiffuser-2025",
-      "to": "papers/pynet-2020",
+      "to": "papers/liteispnet-2021",
       "kind": "cites"
     },
     {
       "from": "papers/ispdiffuser-2025",
-      "to": "papers/liteispnet-2021",
+      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -6663,17 +6680,7 @@
     },
     {
       "from": "papers/ispw-2022",
-      "to": "papers/c5-2020",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ispw-2022",
       "to": "papers/diffraw-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ispw-2022",
-      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -6683,12 +6690,22 @@
     },
     {
       "from": "papers/ispw-2022",
+      "to": "papers/ispdiffuser-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ispw-2022",
       "to": "papers/handheld-mfsr-2019",
       "kind": "cites"
     },
     {
       "from": "papers/ispw-2022",
-      "to": "papers/ispdiffuser-2025",
+      "to": "papers/c5-2020",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ispw-2022",
+      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -6748,22 +6765,22 @@
     },
     {
       "from": "papers/jit-2025",
-      "to": "papers/asymflow-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/jit-2025",
-      "to": "papers/pixrestore-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/jit-2025",
       "to": "papers/latent-to-pixel-2026",
       "kind": "cites"
     },
     {
       "from": "papers/jit-2025",
+      "to": "papers/asymflow-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/jit-2025",
       "to": "papers/f-loss-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/jit-2025",
+      "to": "papers/pixrestore-2026",
       "kind": "cites"
     },
     {
@@ -6878,12 +6895,12 @@
     },
     {
       "from": "papers/krea-2-2026",
-      "to": "papers/qwen-image-2-2026",
+      "to": "papers/boogu-image-2026",
       "kind": "cites"
     },
     {
       "from": "papers/krea-2-2026",
-      "to": "papers/boogu-image-2026",
+      "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
@@ -6978,6 +6995,11 @@
     },
     {
       "from": "papers/la-sr-2026",
+      "to": "papers/oftsr-2024",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/la-sr-2026",
       "to": "papers/op4ksr-2026",
       "kind": "cites"
     },
@@ -6989,11 +7011,6 @@
     {
       "from": "papers/la-sr-2026",
       "to": "surveys/diffusion-sr-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/la-sr-2026",
-      "to": "papers/oftsr-2024",
       "kind": "cites"
     },
     {
@@ -7128,11 +7145,6 @@
     },
     {
       "from": "papers/lingbot-video-2026",
-      "to": "papers/dapo-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/lingbot-video-2026",
       "to": "papers/awm-2025",
       "kind": "cites"
     },
@@ -7144,6 +7156,11 @@
     {
       "from": "papers/lingbot-video-2026",
       "to": "papers/deepseek-v4-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/lingbot-video-2026",
+      "to": "papers/dapo-2025",
       "kind": "cites"
     },
     {
@@ -7188,17 +7205,17 @@
     },
     {
       "from": "papers/lisa-2023",
-      "to": "papers/locate-anything-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/lisa-2023",
       "to": "tutorials/vlm-grounding-2025",
       "kind": "cites"
     },
     {
       "from": "papers/lisa-2023",
       "to": "papers/q-ground-2024",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/lisa-2023",
+      "to": "papers/locate-anything-2026",
       "kind": "cites"
     },
     {
@@ -7248,22 +7265,22 @@
     },
     {
       "from": "papers/liteispnet-2021",
-      "to": "papers/omgsr-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/liteispnet-2021",
       "to": "surveys/diffusion-sr-2026",
       "kind": "cites"
     },
     {
       "from": "papers/liteispnet-2021",
-      "to": "papers/pynet-2020",
+      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
       "from": "papers/liteispnet-2021",
-      "to": "papers/zoom-to-learn-2019",
+      "to": "papers/omgsr-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/liteispnet-2021",
+      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -7333,22 +7350,22 @@
     },
     {
       "from": "papers/llada-image-2026",
-      "to": "papers/qwen-image-2-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/llada-image-2026",
-      "to": "papers/i1-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/llada-image-2026",
       "to": "papers/boogu-image-2026",
       "kind": "cites"
     },
     {
       "from": "papers/llada-image-2026",
       "to": "papers/context-scaling-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/llada-image-2026",
+      "to": "papers/qwen-image-2-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/llada-image-2026",
+      "to": "papers/i1-2026",
       "kind": "cites"
     },
     {
@@ -7493,7 +7510,12 @@
     },
     {
       "from": "papers/merit-2026",
-      "to": "papers/c5-2020",
+      "to": "papers/ispw-2022",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/merit-2026",
+      "to": "papers/rawgen-2026",
       "kind": "cites"
     },
     {
@@ -7503,22 +7525,17 @@
     },
     {
       "from": "papers/merit-2026",
-      "to": "papers/ispw-2022",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/merit-2026",
       "to": "papers/raw-diffusion-2024",
       "kind": "cites"
     },
     {
       "from": "papers/merit-2026",
-      "to": "surveys/phone2camera-2026",
+      "to": "papers/c5-2020",
       "kind": "cites"
     },
     {
       "from": "papers/merit-2026",
-      "to": "papers/rawgen-2026",
+      "to": "surveys/phone2camera-2026",
       "kind": "cites"
     },
     {
@@ -7578,7 +7595,12 @@
     },
     {
       "from": "papers/mfd-2026",
-      "to": "papers/flow-opd-2026",
+      "to": "papers/diffusion-opd-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/mfd-2026",
+      "to": "papers/rdm-2026",
       "kind": "cites"
     },
     {
@@ -7588,12 +7610,7 @@
     },
     {
       "from": "papers/mfd-2026",
-      "to": "papers/diffusion-opd-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/mfd-2026",
-      "to": "papers/rdm-2026",
+      "to": "papers/flow-opd-2026",
       "kind": "cites"
     },
     {
@@ -7643,22 +7660,22 @@
     },
     {
       "from": "papers/molmo-2024",
-      "to": "papers/locate-anything-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/molmo-2024",
       "to": "papers/thinking-visual-primitives-2026",
       "kind": "cites"
     },
     {
       "from": "papers/molmo-2024",
-      "to": "papers/mrt-2026",
+      "to": "papers/rep-forcing-2026",
       "kind": "cites"
     },
     {
       "from": "papers/molmo-2024",
-      "to": "papers/rep-forcing-2026",
+      "to": "papers/locate-anything-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/molmo-2024",
+      "to": "papers/mrt-2026",
       "kind": "cites"
     },
     {
@@ -7708,17 +7725,17 @@
     },
     {
       "from": "papers/mrt-2026",
+      "to": "papers/diffusion-opd-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/mrt-2026",
       "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
       "from": "papers/mrt-2026",
       "to": "papers/flow-opd-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/mrt-2026",
-      "to": "papers/diffusion-opd-2026",
       "kind": "cites"
     },
     {
@@ -7758,27 +7775,12 @@
     },
     {
       "from": "papers/noise-one-hour-2025",
-      "to": "papers/unprocessing-2018",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/noise-one-hour-2025",
       "to": "papers/reraw-2025",
       "kind": "cites"
     },
     {
       "from": "papers/noise-one-hour-2025",
-      "to": "papers/handheld-mfsr-2019",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/noise-one-hour-2025",
-      "to": "papers/raw-degradation-sr-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/noise-one-hour-2025",
-      "to": "surveys/phone2camera-2026",
+      "to": "papers/edit-aware-raw-2025",
       "kind": "cites"
     },
     {
@@ -7788,7 +7790,22 @@
     },
     {
       "from": "papers/noise-one-hour-2025",
-      "to": "papers/edit-aware-raw-2025",
+      "to": "papers/unprocessing-2018",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/noise-one-hour-2025",
+      "to": "papers/raw-degradation-sr-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/noise-one-hour-2025",
+      "to": "papers/handheld-mfsr-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/noise-one-hour-2025",
+      "to": "surveys/phone2camera-2026",
       "kind": "cites"
     },
     {
@@ -7838,17 +7855,22 @@
     },
     {
       "from": "papers/noisediff-2025",
-      "to": "papers/unprocessing-2018",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/noisediff-2025",
       "to": "papers/reraw-2025",
       "kind": "cites"
     },
     {
       "from": "papers/noisediff-2025",
+      "to": "papers/unprocessing-2018",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/noisediff-2025",
       "to": "papers/raw-degradation-sr-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/noisediff-2025",
+      "to": "papers/handheld-mfsr-2019",
       "kind": "cites"
     },
     {
@@ -7859,11 +7881,6 @@
     {
       "from": "papers/noisediff-2025",
       "to": "surveys/phone2camera-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/noisediff-2025",
-      "to": "papers/handheld-mfsr-2019",
       "kind": "cites"
     },
     {
@@ -7898,12 +7915,7 @@
     },
     {
       "from": "papers/ntire25-raw-recon-2025",
-      "to": "papers/merit-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-recon-2025",
-      "to": "papers/unprocessing-2018",
+      "to": "papers/raw-flow-2026",
       "kind": "cites"
     },
     {
@@ -7913,7 +7925,32 @@
     },
     {
       "from": "papers/ntire25-raw-recon-2025",
+      "to": "papers/merit-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-recon-2025",
+      "to": "papers/edit-aware-raw-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-recon-2025",
       "to": "papers/noisediff-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-recon-2025",
+      "to": "papers/unprocessing-2018",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-recon-2025",
+      "to": "papers/rawgen-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-recon-2025",
+      "to": "papers/liteispnet-2021",
       "kind": "cites"
     },
     {
@@ -7924,26 +7961,6 @@
     {
       "from": "papers/ntire25-raw-recon-2025",
       "to": "papers/pynet-2020",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-recon-2025",
-      "to": "papers/liteispnet-2021",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-recon-2025",
-      "to": "papers/raw-flow-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-recon-2025",
-      "to": "papers/edit-aware-raw-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-recon-2025",
-      "to": "papers/rawgen-2026",
       "kind": "cites"
     },
     {
@@ -8008,12 +8025,32 @@
     },
     {
       "from": "papers/ntire25-raw-sr-2025",
+      "to": "papers/reraw-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-sr-2025",
+      "to": "papers/edit-aware-raw-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-sr-2025",
+      "to": "papers/noisediff-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-sr-2025",
       "to": "papers/unprocessing-2018",
       "kind": "cites"
     },
     {
       "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/reraw-2025",
+      "to": "papers/raw-degradation-sr-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-sr-2025",
+      "to": "papers/rawgen-2026",
       "kind": "cites"
     },
     {
@@ -8023,7 +8060,7 @@
     },
     {
       "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/raw-degradation-sr-2026",
+      "to": "papers/ntire25-raw-recon-2025",
       "kind": "cites"
     },
     {
@@ -8034,26 +8071,6 @@
     {
       "from": "papers/ntire25-raw-sr-2025",
       "to": "surveys/phone2camera-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/rawgen-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/noisediff-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/ntire25-raw-recon-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/edit-aware-raw-2025",
       "kind": "cites"
     },
     {
@@ -8123,17 +8140,17 @@
     },
     {
       "from": "papers/ntire26-sr-x4-2026",
-      "to": "papers/ntire25-raw-sr-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire26-sr-x4-2026",
       "to": "surveys/phone2camera-2026",
       "kind": "cites"
     },
     {
       "from": "papers/ntire26-sr-x4-2026",
       "to": "papers/omgsr-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire26-sr-x4-2026",
+      "to": "papers/ntire25-raw-sr-2025",
       "kind": "cites"
     },
     {
@@ -8293,6 +8310,11 @@
     },
     {
       "from": "papers/omnilens-pp-2025",
+      "to": "papers/noisediff-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/omnilens-pp-2025",
       "to": "papers/unprocessing-2018",
       "kind": "cites"
     },
@@ -8309,11 +8331,6 @@
     {
       "from": "papers/omnilens-pp-2025",
       "to": "surveys/phone2camera-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/omnilens-pp-2025",
-      "to": "papers/noisediff-2025",
       "kind": "cites"
     },
     {
@@ -8433,12 +8450,12 @@
     },
     {
       "from": "papers/osprey-2023",
-      "to": "papers/ferret-2023",
+      "to": "papers/ferret-v2-2024",
       "kind": "cites"
     },
     {
       "from": "papers/osprey-2023",
-      "to": "papers/ferret-v2-2024",
+      "to": "papers/ferret-2023",
       "kind": "cites"
     },
     {
@@ -8503,17 +8520,17 @@
     },
     {
       "from": "papers/paint-anything-2026",
+      "to": "papers/latent-to-pixel-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/paint-anything-2026",
       "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
       "from": "papers/paint-anything-2026",
       "to": "papers/bernini-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/paint-anything-2026",
-      "to": "papers/latent-to-pixel-2026",
       "kind": "cites"
     },
     {
@@ -8628,16 +8645,6 @@
     },
     {
       "from": "papers/pixrestore-2026",
-      "to": "papers/asymflow-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/pixrestore-2026",
-      "to": "papers/omgsr-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/pixrestore-2026",
       "to": "papers/oftsr-2024",
       "kind": "cites"
     },
@@ -8648,7 +8655,17 @@
     },
     {
       "from": "papers/pixrestore-2026",
+      "to": "papers/asymflow-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/pixrestore-2026",
       "to": "surveys/diffusion-sr-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/pixrestore-2026",
+      "to": "papers/omgsr-2025",
       "kind": "cites"
     },
     {
@@ -8758,12 +8775,12 @@
     },
     {
       "from": "papers/q-ground-2024",
-      "to": "papers/locate-anything-2026",
+      "to": "papers/thinking-visual-primitives-2026",
       "kind": "cites"
     },
     {
       "from": "papers/q-ground-2024",
-      "to": "papers/thinking-visual-primitives-2026",
+      "to": "papers/locate-anything-2026",
       "kind": "cites"
     },
     {
@@ -8843,22 +8860,7 @@
     },
     {
       "from": "papers/qwen-image-flash-2026",
-      "to": "papers/self-flow-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/qwen-image-flash-2026",
       "to": "papers/diffusion-opd-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/qwen-image-flash-2026",
-      "to": "papers/qwen-image-2-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/qwen-image-flash-2026",
-      "to": "papers/flow-opd-2026",
       "kind": "cites"
     },
     {
@@ -8868,8 +8870,108 @@
     },
     {
       "from": "papers/qwen-image-flash-2026",
+      "to": "papers/self-flow-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/qwen-image-flash-2026",
       "to": "papers/mambo-g-2025",
       "kind": "cites"
+    },
+    {
+      "from": "papers/qwen-image-flash-2026",
+      "to": "papers/flow-opd-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/qwen-image-flash-2026",
+      "to": "papers/qwen-image-2-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "concepts/high-resolution-generation",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "concepts/ultra-high-resolution",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "concepts/text-to-image",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "concepts/autoregressive",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "concepts/flow-matching",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "concepts/diffusion-transformer",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "concepts/rope",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "concepts/periodic-artifacts",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "concepts/sequence-parallelism",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "concepts/vlm-evaluation",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "papers/op4ksr-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "papers/ntire26-sr-x4-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "papers/scale-dit-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "surveys/native-8k-t2i-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "papers/qwen-image-2-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "repos/QwenLM/Qwen-Image-Bench",
+      "kind": "implements"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "repos/huggingface/diffusers",
+      "kind": "implements"
     },
     {
       "from": "papers/raw-degradation-sr-2026",
@@ -8918,37 +9020,12 @@
     },
     {
       "from": "papers/raw-degradation-sr-2026",
+      "to": "papers/zoom-to-learn-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-degradation-sr-2026",
       "to": "papers/unprocessing-2018",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-degradation-sr-2026",
-      "to": "papers/c5-2020",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-degradation-sr-2026",
-      "to": "papers/realsr-2019",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-degradation-sr-2026",
-      "to": "papers/raw-diffusion-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-degradation-sr-2026",
-      "to": "papers/pynet-2020",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-degradation-sr-2026",
-      "to": "surveys/phone2camera-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-degradation-sr-2026",
-      "to": "papers/handheld-mfsr-2019",
       "kind": "cites"
     },
     {
@@ -8958,7 +9035,32 @@
     },
     {
       "from": "papers/raw-degradation-sr-2026",
-      "to": "papers/zoom-to-learn-2019",
+      "to": "papers/handheld-mfsr-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-degradation-sr-2026",
+      "to": "papers/raw-diffusion-2024",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-degradation-sr-2026",
+      "to": "papers/realsr-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-degradation-sr-2026",
+      "to": "papers/c5-2020",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-degradation-sr-2026",
+      "to": "surveys/phone2camera-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-degradation-sr-2026",
+      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -9083,22 +9185,22 @@
     },
     {
       "from": "papers/raw-flow-2026",
-      "to": "papers/raw-diffusion-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-flow-2026",
-      "to": "papers/zoom-to-learn-2019",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-flow-2026",
       "to": "papers/ispdiffuser-2025",
       "kind": "cites"
     },
     {
       "from": "papers/raw-flow-2026",
       "to": "papers/rawgen-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-flow-2026",
+      "to": "papers/raw-diffusion-2024",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-flow-2026",
+      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
@@ -9148,22 +9250,12 @@
     },
     {
       "from": "papers/rawgen-2026",
+      "to": "papers/zoom-to-learn-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rawgen-2026",
       "to": "papers/unprocessing-2018",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rawgen-2026",
-      "to": "papers/c5-2020",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rawgen-2026",
-      "to": "papers/raw-diffusion-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rawgen-2026",
-      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -9173,17 +9265,27 @@
     },
     {
       "from": "papers/rawgen-2026",
-      "to": "surveys/phone2camera-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rawgen-2026",
       "to": "papers/ispdiffuser-2025",
       "kind": "cites"
     },
     {
       "from": "papers/rawgen-2026",
-      "to": "papers/zoom-to-learn-2019",
+      "to": "papers/raw-diffusion-2024",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rawgen-2026",
+      "to": "papers/c5-2020",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rawgen-2026",
+      "to": "surveys/phone2camera-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rawgen-2026",
+      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -9268,22 +9370,7 @@
     },
     {
       "from": "papers/rddm-2025",
-      "to": "papers/ntire25-raw-sr-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rddm-2025",
       "to": "papers/raw-degradation-sr-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rddm-2025",
-      "to": "papers/raw-diffusion-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rddm-2025",
-      "to": "surveys/phone2camera-2026",
       "kind": "cites"
     },
     {
@@ -9294,6 +9381,21 @@
     {
       "from": "papers/rddm-2025",
       "to": "papers/rawgen-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rddm-2025",
+      "to": "papers/raw-diffusion-2024",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rddm-2025",
+      "to": "papers/ntire25-raw-sr-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rddm-2025",
+      "to": "surveys/phone2camera-2026",
       "kind": "cites"
     },
     {
@@ -9373,6 +9475,16 @@
     },
     {
       "from": "papers/rdm-2026",
+      "to": "papers/diffusion-opd-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rdm-2026",
+      "to": "papers/qwen-image-flash-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rdm-2026",
       "to": "papers/asymflow-2026",
       "kind": "cites"
     },
@@ -9383,17 +9495,7 @@
     },
     {
       "from": "papers/rdm-2026",
-      "to": "papers/diffusion-opd-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rdm-2026",
       "to": "papers/flow-opd-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rdm-2026",
-      "to": "papers/qwen-image-flash-2026",
       "kind": "cites"
     },
     {
@@ -9443,22 +9545,12 @@
     },
     {
       "from": "papers/realsr-2019",
-      "to": "papers/omgsr-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/realsr-2019",
-      "to": "papers/la-sr-2026",
+      "to": "papers/op4ksr-2026",
       "kind": "cites"
     },
     {
       "from": "papers/realsr-2019",
       "to": "papers/dped-2017",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/realsr-2019",
-      "to": "papers/op4ksr-2026",
       "kind": "cites"
     },
     {
@@ -9469,6 +9561,16 @@
     {
       "from": "papers/realsr-2019",
       "to": "surveys/diffusion-sr-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/realsr-2019",
+      "to": "papers/omgsr-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/realsr-2019",
+      "to": "papers/la-sr-2026",
       "kind": "cites"
     },
     {
@@ -9568,6 +9670,11 @@
     },
     {
       "from": "papers/reraw-2025",
+      "to": "papers/raw-flow-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/reraw-2025",
       "to": "papers/unprocessing-2018",
       "kind": "cites"
     },
@@ -9578,22 +9685,17 @@
     },
     {
       "from": "papers/reraw-2025",
+      "to": "papers/rawgen-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/reraw-2025",
       "to": "papers/raw-diffusion-2024",
       "kind": "cites"
     },
     {
       "from": "papers/reraw-2025",
-      "to": "papers/raw-flow-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/reraw-2025",
       "to": "papers/zoom-to-learn-2019",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/reraw-2025",
-      "to": "papers/rawgen-2026",
       "kind": "cites"
     },
     {
@@ -9738,12 +9840,12 @@
     },
     {
       "from": "papers/scale-dit-2025",
-      "to": "surveys/compensated-sparse-attention-2026",
+      "to": "surveys/native-8k-t2i-2026",
       "kind": "cites"
     },
     {
       "from": "papers/scale-dit-2025",
-      "to": "surveys/native-8k-t2i-2026",
+      "to": "surveys/compensated-sparse-attention-2026",
       "kind": "cites"
     },
     {
@@ -9823,12 +9925,12 @@
     },
     {
       "from": "papers/sefi-image-2026",
-      "to": "papers/qwen-image-2-2026",
+      "to": "papers/boogu-image-2026",
       "kind": "cites"
     },
     {
       "from": "papers/sefi-image-2026",
-      "to": "papers/boogu-image-2026",
+      "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
@@ -10138,22 +10240,22 @@
     },
     {
       "from": "papers/thinking-visual-primitives-2026",
-      "to": "papers/locate-anything-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/thinking-visual-primitives-2026",
       "to": "papers/rep-forcing-2026",
       "kind": "cites"
     },
     {
       "from": "papers/thinking-visual-primitives-2026",
-      "to": "papers/mrt-2026",
+      "to": "papers/locate-anything-2026",
       "kind": "cites"
     },
     {
       "from": "papers/thinking-visual-primitives-2026",
       "to": "papers/deepseek-v4-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/thinking-visual-primitives-2026",
+      "to": "papers/mrt-2026",
       "kind": "cites"
     },
     {
@@ -10258,17 +10360,17 @@
     },
     {
       "from": "papers/unprocessing-2018",
+      "to": "papers/zoom-to-learn-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/unprocessing-2018",
       "to": "papers/handheld-mfsr-2019",
       "kind": "cites"
     },
     {
       "from": "papers/unprocessing-2018",
       "to": "papers/pynet-2020",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/unprocessing-2018",
-      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
@@ -10403,17 +10505,7 @@
     },
     {
       "from": "papers/zoom-to-learn-2019",
-      "to": "papers/realsr-2019",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/zoom-to-learn-2019",
       "to": "papers/dped-2017",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/zoom-to-learn-2019",
-      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -10424,6 +10516,16 @@
     {
       "from": "papers/zoom-to-learn-2019",
       "to": "surveys/diffusion-sr-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/zoom-to-learn-2019",
+      "to": "papers/realsr-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/zoom-to-learn-2019",
+      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -10658,12 +10760,22 @@
     },
     {
       "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-12",
+      "to": "tutorials/hello-agents-11",
       "kind": "covers"
     },
     {
       "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-04",
+      "to": "tutorials/hello-agents-01",
+      "kind": "covers"
+    },
+    {
+      "from": "tutorials/hello-agents",
+      "to": "tutorials/hello-agents-03",
+      "kind": "covers"
+    },
+    {
+      "from": "tutorials/hello-agents",
+      "to": "tutorials/hello-agents-06",
       "kind": "covers"
     },
     {
@@ -10673,7 +10785,7 @@
     },
     {
       "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-02",
+      "to": "tutorials/hello-agents-05",
       "kind": "covers"
     },
     {
@@ -10693,12 +10805,7 @@
     },
     {
       "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-03",
-      "kind": "covers"
-    },
-    {
-      "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-06",
+      "to": "tutorials/hello-agents-07",
       "kind": "covers"
     },
     {
@@ -10708,17 +10815,12 @@
     },
     {
       "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-14",
+      "to": "tutorials/hello-agents-12",
       "kind": "covers"
     },
     {
       "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-11",
-      "kind": "covers"
-    },
-    {
-      "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-07",
+      "to": "tutorials/hello-agents-02",
       "kind": "covers"
     },
     {
@@ -10728,12 +10830,12 @@
     },
     {
       "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-01",
+      "to": "tutorials/hello-agents-04",
       "kind": "covers"
     },
     {
       "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-05",
+      "to": "tutorials/hello-agents-14",
       "kind": "covers"
     },
     {
@@ -10998,12 +11100,12 @@
     },
     {
       "from": "tutorials/llm-sparse-attention-2024",
-      "to": "surveys/llm-sparse-attention-2026",
+      "to": "papers/deepseek-v4-2026",
       "kind": "covers"
     },
     {
       "from": "tutorials/llm-sparse-attention-2024",
-      "to": "papers/deepseek-v4-2026",
+      "to": "surveys/llm-sparse-attention-2026",
       "kind": "covers"
     },
     {
@@ -11083,7 +11185,7 @@
     },
     {
       "from": "tutorials/opd-diffusion-2026",
-      "to": "papers/flow-opd-2026",
+      "to": "papers/diffusion-opd-2026",
       "kind": "covers"
     },
     {
@@ -11093,7 +11195,7 @@
     },
     {
       "from": "tutorials/opd-diffusion-2026",
-      "to": "papers/diffusion-opd-2026",
+      "to": "papers/flow-opd-2026",
       "kind": "covers"
     },
     {
@@ -11208,12 +11310,12 @@
     },
     {
       "from": "tutorials/step-distillation-2022",
-      "to": "tutorials/opd-diffusion-2026",
+      "to": "papers/self-forcing-2025",
       "kind": "covers"
     },
     {
       "from": "tutorials/step-distillation-2022",
-      "to": "papers/self-forcing-2025",
+      "to": "tutorials/opd-diffusion-2026",
       "kind": "covers"
     },
     {
@@ -11488,12 +11590,12 @@
     },
     {
       "from": "tutorials/vlm-benchmarks-2024",
-      "to": "papers/molmo-2024",
+      "to": "papers/q-ground-2024",
       "kind": "covers"
     },
     {
       "from": "tutorials/vlm-benchmarks-2024",
-      "to": "papers/q-ground-2024",
+      "to": "papers/molmo-2024",
       "kind": "covers"
     },
     {
@@ -11558,12 +11660,12 @@
     },
     {
       "from": "tutorials/vlm-grounding-2025",
-      "to": "papers/locate-anything-2026",
+      "to": "papers/thinking-visual-primitives-2026",
       "kind": "covers"
     },
     {
       "from": "tutorials/vlm-grounding-2025",
-      "to": "papers/thinking-visual-primitives-2026",
+      "to": "papers/locate-anything-2026",
       "kind": "covers"
     },
     {
@@ -11673,12 +11775,7 @@
     },
     {
       "from": "surveys/compensated-sparse-attention-2026",
-      "to": "tutorials/compensated-attention-2025",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/compensated-sparse-attention-2026",
-      "to": "papers/sparkdiffusion-2026",
+      "to": "surveys/native-8k-t2i-2026",
       "kind": "covers"
     },
     {
@@ -11688,7 +11785,12 @@
     },
     {
       "from": "surveys/compensated-sparse-attention-2026",
-      "to": "surveys/native-8k-t2i-2026",
+      "to": "tutorials/compensated-attention-2025",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/compensated-sparse-attention-2026",
+      "to": "papers/sparkdiffusion-2026",
       "kind": "covers"
     },
     {
@@ -12028,12 +12130,12 @@
     },
     {
       "from": "surveys/llm-sparse-attention-2026",
-      "to": "surveys/compensated-sparse-attention-2026",
+      "to": "papers/deepseek-v4-2026",
       "kind": "covers"
     },
     {
       "from": "surveys/llm-sparse-attention-2026",
-      "to": "papers/deepseek-v4-2026",
+      "to": "surveys/compensated-sparse-attention-2026",
       "kind": "covers"
     },
     {
@@ -12108,7 +12210,7 @@
     },
     {
       "from": "surveys/native-8k-t2i-2026",
-      "to": "papers/asymflow-2026",
+      "to": "papers/latent-to-pixel-2026",
       "kind": "covers"
     },
     {
@@ -12118,12 +12220,12 @@
     },
     {
       "from": "surveys/native-8k-t2i-2026",
-      "to": "papers/l2p-2026",
+      "to": "papers/asymflow-2026",
       "kind": "covers"
     },
     {
       "from": "surveys/native-8k-t2i-2026",
-      "to": "papers/latent-to-pixel-2026",
+      "to": "papers/l2p-2026",
       "kind": "covers"
     },
     {
@@ -12208,72 +12310,7 @@
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/merit-2026",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/diffraw-2024",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/realsr-2019",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/wespe-2017",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/raw-diffusion-2024",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/ntire25-raw-recon-2025",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "surveys/diffusion-sr-2026",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/pynet-2020",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/liteispnet-2021",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/rddm-2025",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
       "to": "papers/edit-aware-raw-2025",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/noisediff-2025",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/zoom-to-learn-2019",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/omnilens-pp-2025",
       "kind": "covers"
     },
     {
@@ -12283,12 +12320,17 @@
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/dped-2017",
+      "to": "surveys/diffusion-sr-2026",
       "kind": "covers"
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/ispw-2022",
+      "to": "papers/omnilens-pp-2025",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/zoom-to-learn-2019",
       "kind": "covers"
     },
     {
@@ -12298,32 +12340,32 @@
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/handheld-mfsr-2019",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/ispdiffuser-2025",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/unprocessing-2018",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
       "to": "papers/reraw-2025",
       "kind": "covers"
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/c5-2020",
+      "to": "papers/dped-2017",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/wespe-2017",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/realsr-2019",
       "kind": "covers"
     },
     {
       "from": "surveys/phone2camera-2026",
       "to": "papers/ntire25-raw-sr-2025",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/noisediff-2025",
       "kind": "covers"
     },
     {
@@ -12334,6 +12376,66 @@
     {
       "from": "surveys/phone2camera-2026",
       "to": "papers/rawgen-2026",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/handheld-mfsr-2019",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/rddm-2025",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/ntire25-raw-recon-2025",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/raw-diffusion-2024",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/pynet-2020",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/merit-2026",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/unprocessing-2018",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/ispw-2022",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/diffraw-2024",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/liteispnet-2021",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/ispdiffuser-2025",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/c5-2020",
       "kind": "covers"
     },
     {

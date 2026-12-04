@@ -55,6 +55,15 @@
   </div>
   <h2>提到此概念的论文 / 教程</h2>
   <div class="post-grid">
+<article class="post-card post-card--paper">
+  <div class="post-card__meta">
+    <span class="post-card__badge">论文</span>
+    <span class="post-card__date"><span class="post-card__added">2026-12-03</span><span class="post-card__extra">约 40 分钟</span></span>
+  </div>
+  <h3 class="post-card__title"><a class="post-card__title-link" href="../papers/qwen-image-hd-2026/index.html">Qwen-Image-HD：把 4K 图拆成 16 块 1K 逐块生成，用一张缩略图记住全局</a></h3>
+  <p class="post-card__tldr">Qwen 团队（通讯作者 Chenfei Wu）的 4K 文生图工作（arXiv 2611.32736）。要解决的问题是：Qwen-Image 2.0 原生只到 2K，直接在整张 4K 图上微调，每步要处理 65,536 个图像 token，单步 41.5 秒，而且草地、山林这类细纹理上会出现重复条纹。做法是把 4096² 的画布切成 4×4 共 16 块，从左上到右下逐块生成 1K 的块。每块看三样东西：上方和左方邻块紧贴边界的 256 像素窄条（高清细节），一张 1024² 的「历史缩略图」（已生成部分缩小 4 倍贴进去，没生成的地方留白），以及写明「第几行第几列」的文本。三者用同一套画布坐标的 RoPE 对齐：块内坐标步长 1，缩略图步长 4。这样每次调用最多 10,240 个图像 token，而且和画布多大无关。推理时还可以把同一条反对角线上的块分到多张卡上并行（Wavefront）。 报告的结果：Qwen-Image-Bench 4K 综合分 59.44，同底座整图微调（SFT）58.27，FLUX-3-Image-Klein-Base 57.69。训练算力 750 对 2,350 EFLOPs，条纹指标 NSE 0.0124 对 0.0316，人评「细节清晰度」68.3% 对 7.2%。 这些结论要打折扣。（1）Q-Judger 官方评测脚本 judge.py 会把边长超过 1024 的图先缩成 1024² 再交给评委模型，所以 4K 细节评委看不到：去掉邻块后图上有明显的十字接缝，「真实感」分却只掉 0.19。（2）对 FLUX 的领先大半来自底座：同底座 SFT 本身已经比 FLUX 高 0.58，方法本身的贡献是 +1.17，而且只跑了一个种子，没有方差。（3）条纹优势从训练第一个检查点起就有（NSE 0.015 对 0.039），来源是「在底座原生尺度上生成」，和双尺度历史的设计关系不大；SFT 的 NSE 在最后一段还在快速下降。（4）推理并不省：每张图实际处理 155,648 个 token，是整图的 2.4 倍，单卡 520 秒对 660 秒；Wavefront 4 卡 139 秒，但每 GPU 小时出图 6.45 张，比单卡逐块的 6.92 张还少。（5）「缩略图加坐标放大」和 Scale-DiT（2025-10）的「低清引导图加位置缩放 ρ=4」几乎同构，论文没有引用也没有比较；「先出完整草图、再并行画块」和「2K 生成加超分」两条基线也都没做。没有代码，没有权重。</p>
+  <div class="post-card__tags"><a class="tag-chip" href="../concepts/high-resolution-generation.html">high-resolution-generation</a> <a class="tag-chip" href="../concepts/ultra-high-resolution.html">ultra-high-resolution</a> <a class="tag-chip" href="../concepts/text-to-image.html">text-to-image</a> <span class="tag-chip tag-chip--more">+7</span></div>
+</article>
 <article class="post-card post-card--survey">
   <div class="post-card__meta">
     <span class="post-card__badge">调研</span>
