@@ -111,6 +111,15 @@
       "url": "papers/dataevolver-2026/index.html"
     },
     {
+      "id": "papers/deepseek-superagent-2026",
+      "type": "paper",
+      "slug": "deepseek-superagent-2026",
+      "title": "DeepSeek Super-agent：把单会话 Coding Agent 拆成「常驻 Router + 隔离 Worker」的事件驱动自主系统（架构与原型源码精读）",
+      "date": "2026-11-01",
+      "tldr": "单任务 Coding Agent 的瓶颈仍在模型能力，但多任务并行时人类通常只能同时跟踪 3–5 个活跃会话，瓶颈已转向人类注意力。DeepSeek Harness 团队提出 Super-agent 系统架构：用常驻轻量的 Router 层维护跨渠道连续上下文，用上下文隔离的强模型 Worker 层并发执行，配合四步事件驱动流水线（两级过滤 → 订阅直通 → Inline & Spill 召回链 → 投机执行）、全双工异步 ReAct 与两级存算解耦（BYOM）。合成压测显示其任务完成时延达 12.4/15.7 min（vs 单会话中性提示 20.4/29.5 min），Pass-through 省去约 37% 的 cache-read token（31.8M → 23.2M），Router 合批把单决策摊薄推理耗时从 6.4 s 压到 1.6 s；同时通过逐行审计 15,205 行开源原型 dsh-superagent-prototype，本文拆解了 SQLite 事务队列、Mandate 授权与 12 项「设计长文 vs 真实源码」的工程差异及安全边界。\n",
+      "url": "papers/deepseek-superagent-2026/index.html"
+    },
+    {
       "id": "papers/deepseek-v4-2026",
       "type": "paper",
       "slug": "deepseek-v4-2026",
@@ -1831,6 +1840,78 @@
       "name": "DataEvolver"
     },
     {
+      "id": "concepts/agent-harness",
+      "type": "concept",
+      "slug": "agent-harness",
+      "name": "agent-harness",
+      "has_file": false,
+      "url": "concepts/agent-harness.html"
+    },
+    {
+      "id": "concepts/agentic",
+      "type": "concept",
+      "slug": "agentic",
+      "name": "agentic",
+      "has_file": false,
+      "url": "concepts/agentic.html"
+    },
+    {
+      "id": "concepts/deepseek",
+      "type": "concept",
+      "slug": "deepseek",
+      "name": "deepseek",
+      "has_file": false,
+      "url": "concepts/deepseek.html"
+    },
+    {
+      "id": "concepts/system-paper",
+      "type": "concept",
+      "slug": "system-paper",
+      "name": "system-paper",
+      "has_file": false,
+      "url": "concepts/system-paper.html"
+    },
+    {
+      "id": "concepts/sandbox",
+      "type": "concept",
+      "slug": "sandbox",
+      "name": "sandbox",
+      "has_file": false,
+      "url": "concepts/sandbox.html"
+    },
+    {
+      "id": "concepts/async",
+      "type": "concept",
+      "slug": "async",
+      "name": "async",
+      "has_file": false,
+      "url": "concepts/async.html"
+    },
+    {
+      "id": "concepts/long-context",
+      "type": "concept",
+      "slug": "long-context",
+      "name": "long-context",
+      "has_file": false,
+      "url": "concepts/long-context.html"
+    },
+    {
+      "id": "repos/deepseek-ai/dsh-superagent-prototype",
+      "type": "repo",
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+      "host": "github.com",
+      "owner": "deepseek-ai",
+      "name": "dsh-superagent-prototype"
+    },
+    {
+      "id": "repos/deepseek-ai/deepseek-harness",
+      "type": "repo",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "host": "github.com",
+      "owner": "deepseek-ai",
+      "name": "deepseek-harness"
+    },
+    {
       "id": "concepts/attention",
       "type": "concept",
       "slug": "attention",
@@ -1845,14 +1926,6 @@
       "name": "mixture-of-experts",
       "has_file": false,
       "url": "concepts/mixture-of-experts.html"
-    },
-    {
-      "id": "concepts/system-paper",
-      "type": "concept",
-      "slug": "system-paper",
-      "name": "system-paper",
-      "has_file": false,
-      "url": "concepts/system-paper.html"
     },
     {
       "id": "concepts/image-enhancement",
@@ -1957,14 +2030,6 @@
       "name": "agentic-rl",
       "has_file": false,
       "url": "concepts/agentic-rl.html"
-    },
-    {
-      "id": "concepts/sandbox",
-      "type": "concept",
-      "slug": "sandbox",
-      "name": "sandbox",
-      "has_file": false,
-      "url": "concepts/sandbox.html"
     },
     {
       "id": "concepts/microvm",
@@ -4143,14 +4208,6 @@
       "url": "concepts/kv-cache.html"
     },
     {
-      "id": "concepts/deepseek",
-      "type": "concept",
-      "slug": "deepseek",
-      "name": "deepseek",
-      "has_file": false,
-      "url": "concepts/deepseek.html"
-    },
-    {
       "id": "concepts/benchmark",
       "type": "concept",
       "slug": "benchmark",
@@ -4343,14 +4400,6 @@
       "name": "ODTSR"
     },
     {
-      "id": "concepts/agentic",
-      "type": "concept",
-      "slug": "agentic",
-      "name": "agentic",
-      "has_file": false,
-      "url": "concepts/agentic.html"
-    },
-    {
       "id": "repos/datawhalechina/hello-agents",
       "type": "repo",
       "url": "https://github.com/datawhalechina/hello-agents",
@@ -4365,14 +4414,6 @@
       "name": "kv-cache-compression",
       "has_file": false,
       "url": "concepts/kv-cache-compression.html"
-    },
-    {
-      "id": "concepts/long-context",
-      "type": "concept",
-      "slug": "long-context",
-      "name": "long-context",
-      "has_file": false,
-      "url": "concepts/long-context.html"
     },
     {
       "id": "concepts/hybrid-attention",
@@ -4751,28 +4792,12 @@
       "url": "concepts/modules.html"
     },
     {
-      "id": "concepts/async",
-      "type": "concept",
-      "slug": "async",
-      "name": "async",
-      "has_file": false,
-      "url": "concepts/async.html"
-    },
-    {
       "id": "concepts/async-generators",
       "type": "concept",
       "slug": "async-generators",
       "name": "async-generators",
       "has_file": false,
       "url": "concepts/async-generators.html"
-    },
-    {
-      "id": "concepts/agent-harness",
-      "type": "concept",
-      "slug": "agent-harness",
-      "name": "agent-harness",
-      "has_file": false,
-      "url": "concepts/agent-harness.html"
     },
     {
       "id": "concepts/typebox",
@@ -5250,7 +5275,7 @@
     },
     {
       "from": "papers/bernini-2026",
-      "to": "papers/boogu-image-2026",
+      "to": "papers/latent-to-pixel-2026",
       "kind": "cites"
     },
     {
@@ -5260,7 +5285,7 @@
     },
     {
       "from": "papers/bernini-2026",
-      "to": "papers/latent-to-pixel-2026",
+      "to": "papers/boogu-image-2026",
       "kind": "cites"
     },
     {
@@ -5380,12 +5405,12 @@
     },
     {
       "from": "papers/c5-2020",
-      "to": "papers/pynet-2020",
+      "to": "papers/unprocessing-2018",
       "kind": "cites"
     },
     {
       "from": "papers/c5-2020",
-      "to": "papers/unprocessing-2018",
+      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -5510,12 +5535,12 @@
     },
     {
       "from": "papers/context-scaling-2026",
-      "to": "papers/d-opsd-2026",
+      "to": "papers/flow-opd-2026",
       "kind": "cites"
     },
     {
       "from": "papers/context-scaling-2026",
-      "to": "papers/flow-opd-2026",
+      "to": "papers/d-opsd-2026",
       "kind": "cites"
     },
     {
@@ -5684,6 +5709,101 @@
       "kind": "implements"
     },
     {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "concepts/agent-harness",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "concepts/multi-agent",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "concepts/agentic",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "concepts/deepseek",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "concepts/tool-calling",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "concepts/system-paper",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "concepts/sandbox",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "concepts/async",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "concepts/long-context",
+      "kind": "mentions"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "tutorials/hello-agents-08",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "tutorials/hello-agents-09",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "tutorials/hello-agents-10",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "papers/dsec-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "papers/tm-interaction-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "papers/deepseek-v4-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "tutorials/typescript-8-capstone",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "tutorials/hello-agents",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "repos/deepseek-ai/dsh-superagent-prototype",
+      "kind": "implements"
+    },
+    {
+      "from": "papers/deepseek-superagent-2026",
+      "to": "repos/deepseek-ai/deepseek-harness",
+      "kind": "implements"
+    },
+    {
       "from": "papers/deepseek-v4-2026",
       "to": "concepts/llm",
       "kind": "mentions"
@@ -5750,11 +5870,6 @@
     },
     {
       "from": "papers/diffraw-2024",
-      "to": "papers/oftsr-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/diffraw-2024",
       "to": "papers/liteispnet-2021",
       "kind": "cites"
     },
@@ -5765,17 +5880,22 @@
     },
     {
       "from": "papers/diffraw-2024",
+      "to": "papers/pynet-2020",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/diffraw-2024",
+      "to": "papers/oftsr-2024",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/diffraw-2024",
       "to": "papers/omgsr-2025",
       "kind": "cites"
     },
     {
       "from": "papers/diffraw-2024",
       "to": "tutorials/diffusion-sr-2021",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/diffraw-2024",
-      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -5815,22 +5935,22 @@
     },
     {
       "from": "papers/diffusion-opd-2026",
-      "to": "papers/awm-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/diffusion-opd-2026",
       "to": "papers/dapo-2025",
       "kind": "cites"
     },
     {
       "from": "papers/diffusion-opd-2026",
-      "to": "papers/d-opsd-2026",
+      "to": "papers/flow-opd-2026",
       "kind": "cites"
     },
     {
       "from": "papers/diffusion-opd-2026",
-      "to": "papers/flow-opd-2026",
+      "to": "papers/awm-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/diffusion-opd-2026",
+      "to": "papers/d-opsd-2026",
       "kind": "cites"
     },
     {
@@ -5880,12 +6000,12 @@
     },
     {
       "from": "papers/dped-2017",
-      "to": "papers/wespe-2017",
+      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
       "from": "papers/dped-2017",
-      "to": "papers/zoom-to-learn-2019",
+      "to": "papers/wespe-2017",
       "kind": "cites"
     },
     {
@@ -5990,12 +6110,12 @@
     },
     {
       "from": "papers/edit-aware-raw-2025",
-      "to": "papers/raw-flow-2026",
+      "to": "papers/rawgen-2026",
       "kind": "cites"
     },
     {
       "from": "papers/edit-aware-raw-2025",
-      "to": "papers/reraw-2025",
+      "to": "papers/raw-flow-2026",
       "kind": "cites"
     },
     {
@@ -6005,7 +6125,7 @@
     },
     {
       "from": "papers/edit-aware-raw-2025",
-      "to": "papers/rawgen-2026",
+      "to": "papers/reraw-2025",
       "kind": "cites"
     },
     {
@@ -6065,7 +6185,7 @@
     },
     {
       "from": "papers/f-loss-2026",
-      "to": "papers/asymflow-2026",
+      "to": "papers/pixrestore-2026",
       "kind": "cites"
     },
     {
@@ -6075,7 +6195,7 @@
     },
     {
       "from": "papers/f-loss-2026",
-      "to": "papers/pixrestore-2026",
+      "to": "papers/asymflow-2026",
       "kind": "cites"
     },
     {
@@ -6120,7 +6240,7 @@
     },
     {
       "from": "papers/ferret-2023",
-      "to": "tutorials/vlm-grounding-2025",
+      "to": "papers/lisa-2023",
       "kind": "cites"
     },
     {
@@ -6130,7 +6250,7 @@
     },
     {
       "from": "papers/ferret-2023",
-      "to": "papers/lisa-2023",
+      "to": "tutorials/vlm-grounding-2025",
       "kind": "cites"
     },
     {
@@ -6180,12 +6300,12 @@
     },
     {
       "from": "papers/ferret-v2-2024",
-      "to": "tutorials/vlm-grounding-2025",
+      "to": "papers/lisa-2023",
       "kind": "cites"
     },
     {
       "from": "papers/ferret-v2-2024",
-      "to": "papers/lisa-2023",
+      "to": "tutorials/vlm-grounding-2025",
       "kind": "cites"
     },
     {
@@ -6275,12 +6395,12 @@
     },
     {
       "from": "papers/flowinone-2026",
-      "to": "papers/asymflow-2026",
+      "to": "papers/jit-2025",
       "kind": "cites"
     },
     {
       "from": "papers/flowinone-2026",
-      "to": "papers/jit-2025",
+      "to": "papers/asymflow-2026",
       "kind": "cites"
     },
     {
@@ -6475,7 +6595,7 @@
     },
     {
       "from": "papers/i1-2026",
-      "to": "papers/krea-2-2026",
+      "to": "papers/sefi-image-2026",
       "kind": "cites"
     },
     {
@@ -6485,17 +6605,17 @@
     },
     {
       "from": "papers/i1-2026",
-      "to": "papers/sefi-image-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/i1-2026",
-      "to": "papers/flow-opd-2026",
+      "to": "papers/krea-2-2026",
       "kind": "cites"
     },
     {
       "from": "papers/i1-2026",
       "to": "papers/qwen-image-2-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/i1-2026",
+      "to": "papers/flow-opd-2026",
       "kind": "cites"
     },
     {
@@ -6550,7 +6670,7 @@
     },
     {
       "from": "papers/ideogram-4-2026",
-      "to": "papers/diffusion-opd-2026",
+      "to": "papers/rep-forcing-2026",
       "kind": "cites"
     },
     {
@@ -6560,17 +6680,17 @@
     },
     {
       "from": "papers/ideogram-4-2026",
-      "to": "papers/rep-forcing-2026",
+      "to": "papers/qwen-image-2-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ideogram-4-2026",
+      "to": "papers/diffusion-opd-2026",
       "kind": "cites"
     },
     {
       "from": "papers/ideogram-4-2026",
       "to": "papers/flow-opd-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ideogram-4-2026",
-      "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
@@ -6615,12 +6735,12 @@
     },
     {
       "from": "papers/ispdiffuser-2025",
-      "to": "papers/diffraw-2024",
+      "to": "papers/liteispnet-2021",
       "kind": "cites"
     },
     {
       "from": "papers/ispdiffuser-2025",
-      "to": "papers/liteispnet-2021",
+      "to": "papers/diffraw-2024",
       "kind": "cites"
     },
     {
@@ -6680,12 +6800,7 @@
     },
     {
       "from": "papers/ispw-2022",
-      "to": "papers/diffraw-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ispw-2022",
-      "to": "papers/liteispnet-2021",
+      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -6695,22 +6810,27 @@
     },
     {
       "from": "papers/ispw-2022",
+      "to": "papers/diffraw-2024",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ispw-2022",
       "to": "papers/handheld-mfsr-2019",
       "kind": "cites"
     },
     {
       "from": "papers/ispw-2022",
-      "to": "papers/c5-2020",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ispw-2022",
-      "to": "papers/pynet-2020",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ispw-2022",
       "to": "papers/zoom-to-learn-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ispw-2022",
+      "to": "papers/liteispnet-2021",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ispw-2022",
+      "to": "papers/c5-2020",
       "kind": "cites"
     },
     {
@@ -6765,22 +6885,22 @@
     },
     {
       "from": "papers/jit-2025",
-      "to": "papers/latent-to-pixel-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/jit-2025",
-      "to": "papers/asymflow-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/jit-2025",
       "to": "papers/f-loss-2026",
       "kind": "cites"
     },
     {
       "from": "papers/jit-2025",
       "to": "papers/pixrestore-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/jit-2025",
+      "to": "papers/latent-to-pixel-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/jit-2025",
+      "to": "papers/asymflow-2026",
       "kind": "cites"
     },
     {
@@ -6895,12 +7015,12 @@
     },
     {
       "from": "papers/krea-2-2026",
-      "to": "papers/boogu-image-2026",
+      "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
       "from": "papers/krea-2-2026",
-      "to": "papers/qwen-image-2-2026",
+      "to": "papers/boogu-image-2026",
       "kind": "cites"
     },
     {
@@ -6995,7 +7115,12 @@
     },
     {
       "from": "papers/la-sr-2026",
-      "to": "papers/oftsr-2024",
+      "to": "papers/omgsr-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/la-sr-2026",
+      "to": "surveys/diffusion-sr-2026",
       "kind": "cites"
     },
     {
@@ -7005,12 +7130,7 @@
     },
     {
       "from": "papers/la-sr-2026",
-      "to": "papers/omgsr-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/la-sr-2026",
-      "to": "surveys/diffusion-sr-2026",
+      "to": "papers/oftsr-2024",
       "kind": "cites"
     },
     {
@@ -7140,12 +7260,7 @@
     },
     {
       "from": "papers/lingbot-video-2026",
-      "to": "papers/worldforge-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/lingbot-video-2026",
-      "to": "papers/awm-2025",
+      "to": "papers/deepseek-v4-2026",
       "kind": "cites"
     },
     {
@@ -7155,12 +7270,17 @@
     },
     {
       "from": "papers/lingbot-video-2026",
-      "to": "papers/deepseek-v4-2026",
+      "to": "papers/dapo-2025",
       "kind": "cites"
     },
     {
       "from": "papers/lingbot-video-2026",
-      "to": "papers/dapo-2025",
+      "to": "papers/worldforge-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/lingbot-video-2026",
+      "to": "papers/awm-2025",
       "kind": "cites"
     },
     {
@@ -7205,17 +7325,17 @@
     },
     {
       "from": "papers/lisa-2023",
-      "to": "tutorials/vlm-grounding-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/lisa-2023",
       "to": "papers/q-ground-2024",
       "kind": "cites"
     },
     {
       "from": "papers/lisa-2023",
       "to": "papers/locate-anything-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/lisa-2023",
+      "to": "tutorials/vlm-grounding-2025",
       "kind": "cites"
     },
     {
@@ -7265,17 +7385,17 @@
     },
     {
       "from": "papers/liteispnet-2021",
+      "to": "papers/omgsr-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/liteispnet-2021",
       "to": "surveys/diffusion-sr-2026",
       "kind": "cites"
     },
     {
       "from": "papers/liteispnet-2021",
       "to": "papers/zoom-to-learn-2019",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/liteispnet-2021",
-      "to": "papers/omgsr-2025",
       "kind": "cites"
     },
     {
@@ -7350,22 +7470,22 @@
     },
     {
       "from": "papers/llada-image-2026",
-      "to": "papers/boogu-image-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/llada-image-2026",
-      "to": "papers/context-scaling-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/llada-image-2026",
       "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
       "from": "papers/llada-image-2026",
       "to": "papers/i1-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/llada-image-2026",
+      "to": "papers/boogu-image-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/llada-image-2026",
+      "to": "papers/context-scaling-2026",
       "kind": "cites"
     },
     {
@@ -7505,17 +7625,27 @@
     },
     {
       "from": "papers/merit-2026",
-      "to": "papers/unprocessing-2018",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/merit-2026",
       "to": "papers/ispw-2022",
       "kind": "cites"
     },
     {
       "from": "papers/merit-2026",
       "to": "papers/rawgen-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/merit-2026",
+      "to": "papers/unprocessing-2018",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/merit-2026",
+      "to": "surveys/phone2camera-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/merit-2026",
+      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
@@ -7531,16 +7661,6 @@
     {
       "from": "papers/merit-2026",
       "to": "papers/c5-2020",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/merit-2026",
-      "to": "surveys/phone2camera-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/merit-2026",
-      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
@@ -7595,22 +7715,22 @@
     },
     {
       "from": "papers/mfd-2026",
-      "to": "papers/diffusion-opd-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/mfd-2026",
       "to": "papers/rdm-2026",
       "kind": "cites"
     },
     {
       "from": "papers/mfd-2026",
-      "to": "papers/d-opsd-2026",
+      "to": "papers/flow-opd-2026",
       "kind": "cites"
     },
     {
       "from": "papers/mfd-2026",
-      "to": "papers/flow-opd-2026",
+      "to": "papers/diffusion-opd-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/mfd-2026",
+      "to": "papers/d-opsd-2026",
       "kind": "cites"
     },
     {
@@ -7660,22 +7780,22 @@
     },
     {
       "from": "papers/molmo-2024",
-      "to": "papers/thinking-visual-primitives-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/molmo-2024",
       "to": "papers/rep-forcing-2026",
       "kind": "cites"
     },
     {
       "from": "papers/molmo-2024",
-      "to": "papers/locate-anything-2026",
+      "to": "papers/thinking-visual-primitives-2026",
       "kind": "cites"
     },
     {
       "from": "papers/molmo-2024",
       "to": "papers/mrt-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/molmo-2024",
+      "to": "papers/locate-anything-2026",
       "kind": "cites"
     },
     {
@@ -7725,12 +7845,12 @@
     },
     {
       "from": "papers/mrt-2026",
-      "to": "papers/diffusion-opd-2026",
+      "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
       "from": "papers/mrt-2026",
-      "to": "papers/qwen-image-2-2026",
+      "to": "papers/diffusion-opd-2026",
       "kind": "cites"
     },
     {
@@ -7770,12 +7890,7 @@
     },
     {
       "from": "papers/noise-one-hour-2025",
-      "to": "papers/merit-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/noise-one-hour-2025",
-      "to": "papers/reraw-2025",
+      "to": "papers/unprocessing-2018",
       "kind": "cites"
     },
     {
@@ -7785,12 +7900,12 @@
     },
     {
       "from": "papers/noise-one-hour-2025",
-      "to": "papers/noisediff-2025",
+      "to": "papers/handheld-mfsr-2019",
       "kind": "cites"
     },
     {
       "from": "papers/noise-one-hour-2025",
-      "to": "papers/unprocessing-2018",
+      "to": "papers/noisediff-2025",
       "kind": "cites"
     },
     {
@@ -7800,7 +7915,12 @@
     },
     {
       "from": "papers/noise-one-hour-2025",
-      "to": "papers/handheld-mfsr-2019",
+      "to": "papers/reraw-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/noise-one-hour-2025",
+      "to": "papers/merit-2026",
       "kind": "cites"
     },
     {
@@ -7850,16 +7970,6 @@
     },
     {
       "from": "papers/noisediff-2025",
-      "to": "papers/merit-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/noisediff-2025",
-      "to": "papers/reraw-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/noisediff-2025",
       "to": "papers/unprocessing-2018",
       "kind": "cites"
     },
@@ -7871,6 +7981,16 @@
     {
       "from": "papers/noisediff-2025",
       "to": "papers/handheld-mfsr-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/noisediff-2025",
+      "to": "papers/reraw-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/noisediff-2025",
+      "to": "papers/merit-2026",
       "kind": "cites"
     },
     {
@@ -7915,17 +8035,22 @@
     },
     {
       "from": "papers/ntire25-raw-recon-2025",
+      "to": "papers/rawgen-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-recon-2025",
+      "to": "papers/pynet-2020",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-recon-2025",
       "to": "papers/raw-flow-2026",
       "kind": "cites"
     },
     {
       "from": "papers/ntire25-raw-recon-2025",
-      "to": "papers/reraw-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-recon-2025",
-      "to": "papers/merit-2026",
+      "to": "papers/unprocessing-2018",
       "kind": "cites"
     },
     {
@@ -7940,12 +8065,12 @@
     },
     {
       "from": "papers/ntire25-raw-recon-2025",
-      "to": "papers/unprocessing-2018",
+      "to": "papers/reraw-2025",
       "kind": "cites"
     },
     {
       "from": "papers/ntire25-raw-recon-2025",
-      "to": "papers/rawgen-2026",
+      "to": "papers/merit-2026",
       "kind": "cites"
     },
     {
@@ -7956,11 +8081,6 @@
     {
       "from": "papers/ntire25-raw-recon-2025",
       "to": "papers/raw-diffusion-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-recon-2025",
-      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -8020,22 +8140,12 @@
     },
     {
       "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/merit-2026",
+      "to": "papers/rawgen-2026",
       "kind": "cites"
     },
     {
       "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/reraw-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/edit-aware-raw-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/noisediff-2025",
+      "to": "papers/ntire25-raw-recon-2025",
       "kind": "cites"
     },
     {
@@ -8045,12 +8155,17 @@
     },
     {
       "from": "papers/ntire25-raw-sr-2025",
+      "to": "papers/edit-aware-raw-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-sr-2025",
       "to": "papers/raw-degradation-sr-2026",
       "kind": "cites"
     },
     {
       "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/rawgen-2026",
+      "to": "papers/noisediff-2025",
       "kind": "cites"
     },
     {
@@ -8060,7 +8175,17 @@
     },
     {
       "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/ntire25-raw-recon-2025",
+      "to": "papers/zoom-to-learn-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-sr-2025",
+      "to": "papers/reraw-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/ntire25-raw-sr-2025",
+      "to": "papers/merit-2026",
       "kind": "cites"
     },
     {
@@ -8071,11 +8196,6 @@
     {
       "from": "papers/ntire25-raw-sr-2025",
       "to": "surveys/phone2camera-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/ntire25-raw-sr-2025",
-      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
@@ -8140,12 +8260,12 @@
     },
     {
       "from": "papers/ntire26-sr-x4-2026",
-      "to": "surveys/phone2camera-2026",
+      "to": "papers/omgsr-2025",
       "kind": "cites"
     },
     {
       "from": "papers/ntire26-sr-x4-2026",
-      "to": "papers/omgsr-2025",
+      "to": "surveys/diffusion-sr-2026",
       "kind": "cites"
     },
     {
@@ -8155,7 +8275,7 @@
     },
     {
       "from": "papers/ntire26-sr-x4-2026",
-      "to": "surveys/diffusion-sr-2026",
+      "to": "surveys/phone2camera-2026",
       "kind": "cites"
     },
     {
@@ -8310,11 +8430,6 @@
     },
     {
       "from": "papers/omnilens-pp-2025",
-      "to": "papers/noisediff-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/omnilens-pp-2025",
       "to": "papers/unprocessing-2018",
       "kind": "cites"
     },
@@ -8325,17 +8440,22 @@
     },
     {
       "from": "papers/omnilens-pp-2025",
+      "to": "papers/noisediff-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/omnilens-pp-2025",
+      "to": "papers/zoom-to-learn-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/omnilens-pp-2025",
       "to": "papers/realsr-2019",
       "kind": "cites"
     },
     {
       "from": "papers/omnilens-pp-2025",
       "to": "surveys/phone2camera-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/omnilens-pp-2025",
-      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
@@ -8450,17 +8570,17 @@
     },
     {
       "from": "papers/osprey-2023",
-      "to": "papers/ferret-v2-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/osprey-2023",
       "to": "papers/ferret-2023",
       "kind": "cites"
     },
     {
       "from": "papers/osprey-2023",
       "to": "papers/lisa-2023",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/osprey-2023",
+      "to": "papers/ferret-v2-2024",
       "kind": "cites"
     },
     {
@@ -8575,12 +8695,12 @@
     },
     {
       "from": "papers/physeditworld-2026",
-      "to": "papers/self-forcing-2025",
+      "to": "papers/starchild-1-2026",
       "kind": "cites"
     },
     {
       "from": "papers/physeditworld-2026",
-      "to": "papers/starchild-1-2026",
+      "to": "papers/self-forcing-2025",
       "kind": "cites"
     },
     {
@@ -8650,22 +8770,22 @@
     },
     {
       "from": "papers/pixrestore-2026",
-      "to": "papers/latent-to-pixel-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/pixrestore-2026",
       "to": "papers/asymflow-2026",
       "kind": "cites"
     },
     {
       "from": "papers/pixrestore-2026",
-      "to": "surveys/diffusion-sr-2026",
+      "to": "papers/latent-to-pixel-2026",
       "kind": "cites"
     },
     {
       "from": "papers/pixrestore-2026",
       "to": "papers/omgsr-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/pixrestore-2026",
+      "to": "surveys/diffusion-sr-2026",
       "kind": "cites"
     },
     {
@@ -8715,12 +8835,12 @@
     },
     {
       "from": "papers/pynet-2020",
-      "to": "papers/handheld-mfsr-2019",
+      "to": "papers/liteispnet-2021",
       "kind": "cites"
     },
     {
       "from": "papers/pynet-2020",
-      "to": "papers/liteispnet-2021",
+      "to": "papers/handheld-mfsr-2019",
       "kind": "cites"
     },
     {
@@ -8855,12 +8975,7 @@
     },
     {
       "from": "papers/qwen-image-flash-2026",
-      "to": "papers/d-opsd-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/qwen-image-flash-2026",
-      "to": "papers/diffusion-opd-2026",
+      "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
@@ -8870,12 +8985,17 @@
     },
     {
       "from": "papers/qwen-image-flash-2026",
+      "to": "papers/mambo-g-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/qwen-image-flash-2026",
       "to": "papers/self-flow-2026",
       "kind": "cites"
     },
     {
       "from": "papers/qwen-image-flash-2026",
-      "to": "papers/mambo-g-2025",
+      "to": "papers/diffusion-opd-2026",
       "kind": "cites"
     },
     {
@@ -8885,7 +9005,7 @@
     },
     {
       "from": "papers/qwen-image-flash-2026",
-      "to": "papers/qwen-image-2-2026",
+      "to": "papers/d-opsd-2026",
       "kind": "cites"
     },
     {
@@ -8940,6 +9060,16 @@
     },
     {
       "from": "papers/qwen-image-hd-2026",
+      "to": "papers/scale-dit-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
+      "to": "papers/qwen-image-2-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/qwen-image-hd-2026",
       "to": "papers/op4ksr-2026",
       "kind": "cites"
     },
@@ -8950,17 +9080,7 @@
     },
     {
       "from": "papers/qwen-image-hd-2026",
-      "to": "papers/scale-dit-2025",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/qwen-image-hd-2026",
       "to": "surveys/native-8k-t2i-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/qwen-image-hd-2026",
-      "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
@@ -9020,7 +9140,12 @@
     },
     {
       "from": "papers/raw-degradation-sr-2026",
-      "to": "papers/zoom-to-learn-2019",
+      "to": "papers/rawgen-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-degradation-sr-2026",
+      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -9030,22 +9155,22 @@
     },
     {
       "from": "papers/raw-degradation-sr-2026",
-      "to": "papers/rawgen-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-degradation-sr-2026",
       "to": "papers/handheld-mfsr-2019",
       "kind": "cites"
     },
     {
       "from": "papers/raw-degradation-sr-2026",
-      "to": "papers/raw-diffusion-2024",
+      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
       "from": "papers/raw-degradation-sr-2026",
       "to": "papers/realsr-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-degradation-sr-2026",
+      "to": "papers/raw-diffusion-2024",
       "kind": "cites"
     },
     {
@@ -9056,11 +9181,6 @@
     {
       "from": "papers/raw-degradation-sr-2026",
       "to": "surveys/phone2camera-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-degradation-sr-2026",
-      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -9110,6 +9230,11 @@
     },
     {
       "from": "papers/raw-diffusion-2024",
+      "to": "papers/pynet-2020",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-diffusion-2024",
       "to": "papers/unprocessing-2018",
       "kind": "cites"
     },
@@ -9120,17 +9245,12 @@
     },
     {
       "from": "papers/raw-diffusion-2024",
-      "to": "papers/c5-2020",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-diffusion-2024",
-      "to": "papers/pynet-2020",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-diffusion-2024",
       "to": "papers/zoom-to-learn-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-diffusion-2024",
+      "to": "papers/c5-2020",
       "kind": "cites"
     },
     {
@@ -9170,7 +9290,12 @@
     },
     {
       "from": "papers/raw-flow-2026",
-      "to": "papers/merit-2026",
+      "to": "papers/rawgen-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/raw-flow-2026",
+      "to": "papers/ispdiffuser-2025",
       "kind": "cites"
     },
     {
@@ -9185,22 +9310,17 @@
     },
     {
       "from": "papers/raw-flow-2026",
-      "to": "papers/ispdiffuser-2025",
+      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
       "from": "papers/raw-flow-2026",
-      "to": "papers/rawgen-2026",
+      "to": "papers/merit-2026",
       "kind": "cites"
     },
     {
       "from": "papers/raw-flow-2026",
       "to": "papers/raw-diffusion-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/raw-flow-2026",
-      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
@@ -9250,7 +9370,12 @@
     },
     {
       "from": "papers/rawgen-2026",
-      "to": "papers/zoom-to-learn-2019",
+      "to": "papers/pynet-2020",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rawgen-2026",
+      "to": "papers/ispdiffuser-2025",
       "kind": "cites"
     },
     {
@@ -9260,12 +9385,17 @@
     },
     {
       "from": "papers/rawgen-2026",
-      "to": "papers/liteispnet-2021",
+      "to": "surveys/phone2camera-2026",
       "kind": "cites"
     },
     {
       "from": "papers/rawgen-2026",
-      "to": "papers/ispdiffuser-2025",
+      "to": "papers/zoom-to-learn-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rawgen-2026",
+      "to": "papers/liteispnet-2021",
       "kind": "cites"
     },
     {
@@ -9276,16 +9406,6 @@
     {
       "from": "papers/rawgen-2026",
       "to": "papers/c5-2020",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rawgen-2026",
-      "to": "surveys/phone2camera-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rawgen-2026",
-      "to": "papers/pynet-2020",
       "kind": "cites"
     },
     {
@@ -9360,7 +9480,12 @@
     },
     {
       "from": "papers/rddm-2025",
-      "to": "papers/merit-2026",
+      "to": "papers/rawgen-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rddm-2025",
+      "to": "papers/ntire25-raw-sr-2025",
       "kind": "cites"
     },
     {
@@ -9370,27 +9495,22 @@
     },
     {
       "from": "papers/rddm-2025",
-      "to": "papers/raw-degradation-sr-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rddm-2025",
       "to": "papers/noise-one-hour-2025",
       "kind": "cites"
     },
     {
       "from": "papers/rddm-2025",
-      "to": "papers/rawgen-2026",
+      "to": "papers/raw-degradation-sr-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rddm-2025",
+      "to": "papers/merit-2026",
       "kind": "cites"
     },
     {
       "from": "papers/rddm-2025",
       "to": "papers/raw-diffusion-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rddm-2025",
-      "to": "papers/ntire25-raw-sr-2025",
       "kind": "cites"
     },
     {
@@ -9475,11 +9595,6 @@
     },
     {
       "from": "papers/rdm-2026",
-      "to": "papers/diffusion-opd-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/rdm-2026",
       "to": "papers/qwen-image-flash-2026",
       "kind": "cites"
     },
@@ -9490,12 +9605,17 @@
     },
     {
       "from": "papers/rdm-2026",
-      "to": "papers/self-flow-2026",
+      "to": "papers/diffusion-opd-2026",
       "kind": "cites"
     },
     {
       "from": "papers/rdm-2026",
       "to": "papers/flow-opd-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/rdm-2026",
+      "to": "papers/self-flow-2026",
       "kind": "cites"
     },
     {
@@ -9545,11 +9665,6 @@
     },
     {
       "from": "papers/realsr-2019",
-      "to": "papers/op4ksr-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/realsr-2019",
       "to": "papers/dped-2017",
       "kind": "cites"
     },
@@ -9560,12 +9675,12 @@
     },
     {
       "from": "papers/realsr-2019",
-      "to": "surveys/diffusion-sr-2026",
+      "to": "papers/op4ksr-2026",
       "kind": "cites"
     },
     {
       "from": "papers/realsr-2019",
-      "to": "papers/omgsr-2025",
+      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
@@ -9575,7 +9690,12 @@
     },
     {
       "from": "papers/realsr-2019",
-      "to": "papers/zoom-to-learn-2019",
+      "to": "papers/omgsr-2025",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/realsr-2019",
+      "to": "surveys/diffusion-sr-2026",
       "kind": "cites"
     },
     {
@@ -9665,7 +9785,7 @@
     },
     {
       "from": "papers/reraw-2025",
-      "to": "papers/merit-2026",
+      "to": "papers/rawgen-2026",
       "kind": "cites"
     },
     {
@@ -9685,17 +9805,17 @@
     },
     {
       "from": "papers/reraw-2025",
-      "to": "papers/rawgen-2026",
+      "to": "papers/zoom-to-learn-2019",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/reraw-2025",
+      "to": "papers/merit-2026",
       "kind": "cites"
     },
     {
       "from": "papers/reraw-2025",
       "to": "papers/raw-diffusion-2024",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/reraw-2025",
-      "to": "papers/zoom-to-learn-2019",
       "kind": "cites"
     },
     {
@@ -9925,12 +10045,12 @@
     },
     {
       "from": "papers/sefi-image-2026",
-      "to": "papers/boogu-image-2026",
+      "to": "papers/qwen-image-2-2026",
       "kind": "cites"
     },
     {
       "from": "papers/sefi-image-2026",
-      "to": "papers/qwen-image-2-2026",
+      "to": "papers/boogu-image-2026",
       "kind": "cites"
     },
     {
@@ -10245,17 +10365,17 @@
     },
     {
       "from": "papers/thinking-visual-primitives-2026",
+      "to": "papers/mrt-2026",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/thinking-visual-primitives-2026",
       "to": "papers/locate-anything-2026",
       "kind": "cites"
     },
     {
       "from": "papers/thinking-visual-primitives-2026",
       "to": "papers/deepseek-v4-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/thinking-visual-primitives-2026",
-      "to": "papers/mrt-2026",
       "kind": "cites"
     },
     {
@@ -10500,12 +10620,17 @@
     },
     {
       "from": "papers/zoom-to-learn-2019",
-      "to": "papers/unprocessing-2018",
+      "to": "papers/dped-2017",
       "kind": "cites"
     },
     {
       "from": "papers/zoom-to-learn-2019",
-      "to": "papers/dped-2017",
+      "to": "papers/pynet-2020",
+      "kind": "cites"
+    },
+    {
+      "from": "papers/zoom-to-learn-2019",
+      "to": "papers/unprocessing-2018",
       "kind": "cites"
     },
     {
@@ -10515,17 +10640,12 @@
     },
     {
       "from": "papers/zoom-to-learn-2019",
-      "to": "surveys/diffusion-sr-2026",
-      "kind": "cites"
-    },
-    {
-      "from": "papers/zoom-to-learn-2019",
       "to": "papers/realsr-2019",
       "kind": "cites"
     },
     {
       "from": "papers/zoom-to-learn-2019",
-      "to": "papers/pynet-2020",
+      "to": "surveys/diffusion-sr-2026",
       "kind": "cites"
     },
     {
@@ -10675,12 +10795,12 @@
     },
     {
       "from": "tutorials/diffusion-sr-2021",
-      "to": "papers/op4ksr-2026",
+      "to": "papers/omgsr-2025",
       "kind": "covers"
     },
     {
       "from": "tutorials/diffusion-sr-2021",
-      "to": "papers/omgsr-2025",
+      "to": "papers/op4ksr-2026",
       "kind": "covers"
     },
     {
@@ -10760,7 +10880,57 @@
     },
     {
       "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-11",
+      "to": "tutorials/hello-agents-12",
+      "kind": "covers"
+    },
+    {
+      "from": "tutorials/hello-agents",
+      "to": "tutorials/hello-agents-13",
+      "kind": "covers"
+    },
+    {
+      "from": "tutorials/hello-agents",
+      "to": "tutorials/hello-agents-08",
+      "kind": "covers"
+    },
+    {
+      "from": "tutorials/hello-agents",
+      "to": "tutorials/hello-agents-04",
+      "kind": "covers"
+    },
+    {
+      "from": "tutorials/hello-agents",
+      "to": "tutorials/hello-agents-09",
+      "kind": "covers"
+    },
+    {
+      "from": "tutorials/hello-agents",
+      "to": "tutorials/hello-agents-10",
+      "kind": "covers"
+    },
+    {
+      "from": "tutorials/hello-agents",
+      "to": "tutorials/hello-agents-14",
+      "kind": "covers"
+    },
+    {
+      "from": "tutorials/hello-agents",
+      "to": "tutorials/hello-agents-06",
+      "kind": "covers"
+    },
+    {
+      "from": "tutorials/hello-agents",
+      "to": "tutorials/hello-agents-16",
+      "kind": "covers"
+    },
+    {
+      "from": "tutorials/hello-agents",
+      "to": "tutorials/hello-agents-07",
+      "kind": "covers"
+    },
+    {
+      "from": "tutorials/hello-agents",
+      "to": "tutorials/hello-agents-05",
       "kind": "covers"
     },
     {
@@ -10775,67 +10945,17 @@
     },
     {
       "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-06",
-      "kind": "covers"
-    },
-    {
-      "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-10",
-      "kind": "covers"
-    },
-    {
-      "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-05",
-      "kind": "covers"
-    },
-    {
-      "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-15",
-      "kind": "covers"
-    },
-    {
-      "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-13",
-      "kind": "covers"
-    },
-    {
-      "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-09",
-      "kind": "covers"
-    },
-    {
-      "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-07",
-      "kind": "covers"
-    },
-    {
-      "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-08",
-      "kind": "covers"
-    },
-    {
-      "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-12",
-      "kind": "covers"
-    },
-    {
-      "from": "tutorials/hello-agents",
       "to": "tutorials/hello-agents-02",
       "kind": "covers"
     },
     {
       "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-16",
+      "to": "tutorials/hello-agents-11",
       "kind": "covers"
     },
     {
       "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-04",
-      "kind": "covers"
-    },
-    {
-      "from": "tutorials/hello-agents",
-      "to": "tutorials/hello-agents-14",
+      "to": "tutorials/hello-agents-15",
       "kind": "covers"
     },
     {
@@ -11190,12 +11310,12 @@
     },
     {
       "from": "tutorials/opd-diffusion-2026",
-      "to": "papers/d-opsd-2026",
+      "to": "papers/flow-opd-2026",
       "kind": "covers"
     },
     {
       "from": "tutorials/opd-diffusion-2026",
-      "to": "papers/flow-opd-2026",
+      "to": "papers/d-opsd-2026",
       "kind": "covers"
     },
     {
@@ -11775,12 +11895,12 @@
     },
     {
       "from": "surveys/compensated-sparse-attention-2026",
-      "to": "surveys/native-8k-t2i-2026",
+      "to": "papers/deepseek-v4-2026",
       "kind": "covers"
     },
     {
       "from": "surveys/compensated-sparse-attention-2026",
-      "to": "papers/deepseek-v4-2026",
+      "to": "surveys/native-8k-t2i-2026",
       "kind": "covers"
     },
     {
@@ -11885,12 +12005,12 @@
     },
     {
       "from": "surveys/deblur-diffusion-2026",
-      "to": "tutorials/opd-diffusion-2026",
+      "to": "surveys/diffusion-sr-2026",
       "kind": "covers"
     },
     {
       "from": "surveys/deblur-diffusion-2026",
-      "to": "surveys/diffusion-sr-2026",
+      "to": "tutorials/opd-diffusion-2026",
       "kind": "covers"
     },
     {
@@ -11995,22 +12115,22 @@
     },
     {
       "from": "surveys/diffusion-sr-2026",
-      "to": "papers/op4ksr-2026",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/diffusion-sr-2026",
       "to": "papers/omgsr-2025",
       "kind": "covers"
     },
     {
       "from": "surveys/diffusion-sr-2026",
-      "to": "tutorials/diffusion-sr-2021",
+      "to": "papers/op4ksr-2026",
       "kind": "covers"
     },
     {
       "from": "surveys/diffusion-sr-2026",
       "to": "papers/oftsr-2024",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/diffusion-sr-2026",
+      "to": "tutorials/diffusion-sr-2021",
       "kind": "covers"
     },
     {
@@ -12130,12 +12250,12 @@
     },
     {
       "from": "surveys/llm-sparse-attention-2026",
-      "to": "papers/deepseek-v4-2026",
+      "to": "surveys/compensated-sparse-attention-2026",
       "kind": "covers"
     },
     {
       "from": "surveys/llm-sparse-attention-2026",
-      "to": "surveys/compensated-sparse-attention-2026",
+      "to": "papers/deepseek-v4-2026",
       "kind": "covers"
     },
     {
@@ -12220,12 +12340,12 @@
     },
     {
       "from": "surveys/native-8k-t2i-2026",
-      "to": "papers/asymflow-2026",
+      "to": "papers/l2p-2026",
       "kind": "covers"
     },
     {
       "from": "surveys/native-8k-t2i-2026",
-      "to": "papers/l2p-2026",
+      "to": "papers/asymflow-2026",
       "kind": "covers"
     },
     {
@@ -12310,12 +12430,47 @@
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/edit-aware-raw-2025",
+      "to": "papers/rddm-2025",
       "kind": "covers"
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/raw-degradation-sr-2026",
+      "to": "papers/ntire25-raw-recon-2025",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/raw-flow-2026",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/noise-one-hour-2025",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/ntire25-raw-sr-2025",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/handheld-mfsr-2019",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/noisediff-2025",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/wespe-2017",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/liteispnet-2021",
       "kind": "covers"
     },
     {
@@ -12325,17 +12480,37 @@
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/omnilens-pp-2025",
+      "to": "papers/raw-diffusion-2024",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/ispw-2022",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/rawgen-2026",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/pynet-2020",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/ispdiffuser-2025",
+      "kind": "covers"
+    },
+    {
+      "from": "surveys/phone2camera-2026",
+      "to": "papers/raw-degradation-sr-2026",
       "kind": "covers"
     },
     {
       "from": "surveys/phone2camera-2026",
       "to": "papers/zoom-to-learn-2019",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/raw-flow-2026",
       "kind": "covers"
     },
     {
@@ -12350,7 +12525,7 @@
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/wespe-2017",
+      "to": "papers/unprocessing-2018",
       "kind": "covers"
     },
     {
@@ -12360,62 +12535,7 @@
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/ntire25-raw-sr-2025",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/noisediff-2025",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/noise-one-hour-2025",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/rawgen-2026",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/handheld-mfsr-2019",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/rddm-2025",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/ntire25-raw-recon-2025",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/raw-diffusion-2024",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/pynet-2020",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/merit-2026",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/unprocessing-2018",
-      "kind": "covers"
-    },
-    {
-      "from": "surveys/phone2camera-2026",
-      "to": "papers/ispw-2022",
+      "to": "papers/c5-2020",
       "kind": "covers"
     },
     {
@@ -12425,17 +12545,17 @@
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/liteispnet-2021",
+      "to": "papers/edit-aware-raw-2025",
       "kind": "covers"
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/ispdiffuser-2025",
+      "to": "papers/merit-2026",
       "kind": "covers"
     },
     {
       "from": "surveys/phone2camera-2026",
-      "to": "papers/c5-2020",
+      "to": "papers/omnilens-pp-2025",
       "kind": "covers"
     },
     {

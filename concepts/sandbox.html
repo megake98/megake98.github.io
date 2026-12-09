@@ -58,6 +58,15 @@
 <article class="post-card post-card--paper">
   <div class="post-card__meta">
     <span class="post-card__badge">论文</span>
+    <span class="post-card__date"><span class="post-card__added">2026-12-08</span><span class="post-card__extra">约 55 分钟</span></span>
+  </div>
+  <h3 class="post-card__title"><a class="post-card__title-link" href="../papers/deepseek-superagent-2026/index.html">DeepSeek Super-agent：把单会话 Coding Agent 拆成「常驻 Router + 隔离 Worker」的事件驱动自主系统（架构与原型源码精读）</a></h3>
+  <p class="post-card__tldr">单任务 Coding Agent 的瓶颈仍在模型能力，但多任务并行时人类通常只能同时跟踪 3–5 个活跃会话，瓶颈已转向人类注意力。DeepSeek Harness 团队提出 Super-agent 系统架构：用常驻轻量的 Router 层维护跨渠道连续上下文，用上下文隔离的强模型 Worker 层并发执行，配合四步事件驱动流水线（两级过滤 → 订阅直通 → Inline &amp; Spill 召回链 → 投机执行）、全双工异步 ReAct 与两级存算解耦（BYOM）。合成压测显示其任务完成时延达 12.4/15.7 min（vs 单会话中性提示 20.4/29.5 min），Pass-through 省去约 37% 的 cache-read token（31.8M → 23.2M），Router 合批把单决策摊薄推理耗时从 6.4 s 压到 1.6 s；同时通过逐行审计 15,205 行开源原型 dsh-superagent-prototype，本文拆解了 SQLite 事务队列、Mandate 授权与 12 项「设计长文 vs 真实源码」的工程差异及安全边界。</p>
+  <div class="post-card__tags"><a class="tag-chip" href="../concepts/agent-harness.html">agent-harness</a> <a class="tag-chip" href="../concepts/multi-agent.html">multi-agent</a> <a class="tag-chip" href="../concepts/agentic.html">agentic</a> <span class="tag-chip tag-chip--more">+6</span></div>
+</article>
+<article class="post-card post-card--paper">
+  <div class="post-card__meta">
+    <span class="post-card__badge">论文</span>
     <span class="post-card__date"><span class="post-card__added">2026-10-10</span><span class="post-card__extra">约 25 分钟</span></span>
   </div>
   <h3 class="post-card__title"><a class="post-card__title-link" href="../papers/dsec-2026/index.html">DeepSeek Elastic Compute (DSec): 为大规模 Agentic RL 训练造的沙箱基础设施</a></h3>

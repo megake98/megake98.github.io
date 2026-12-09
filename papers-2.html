@@ -49,9 +49,18 @@
 <main class="page page--listing">
 <header class="page-hero">
   <h1 class="page-hero__title">论文</h1>
-  <p class="page-hero__intro">共 90 篇论文精读。</p>
+  <p class="page-hero__intro">共 91 篇论文精读。</p>
 </header>
 <div class="post-grid">
+<article class="post-card post-card--paper">
+  <div class="post-card__meta">
+    <span class="post-card__badge">论文</span>
+    <span class="post-card__date"><span class="post-card__added">2026-11-03</span><span class="post-card__extra">约 40 分钟</span></span>
+  </div>
+  <h3 class="post-card__title"><a class="post-card__title-link" href="papers/noisediff-2025/index.html">NoiseDiff：用条件扩散模型学一台相机的暗光 RAW 噪声，再用它造去噪训练对</a></h3>
+  <p class="post-card__tldr">EPFL IVRL 组的 TPAMI 论文（ICCP 2025）。在 SID 的 Sony α7S2 配对 RAW 上，把「放大后的短曝光 − 长曝光」当作噪声图，训练一个以干净图、像素坐标和 (ISO, 曝光比) 为条件的扩散模型，在打包 RAW 域生成噪声。三处改动：逐像素的 MLP 分支加上看不到干净图的 UNet 分支，位置编码用来学图像底部的低频偏移和条带，sigmoid 调度把末步噪声压低，避免 MMSE 去噪把方差压小。用生成数据训练的去噪器在 SID 上 43.30 / 40.53 / 37.68 dB（×100/×250/×300），高于同表 ELD、NoiseFlow 等不用暗场的方法；减掉暗场阴影、加 SNA 后的 NoiseDiff* 为 43.92 / 41.28 / 37.94。换到另一台 α7S2 拍的 ELD 测试集，不减暗场时 ×200 落后 ELD 物理模型 1.18 dB。DDPM 生成一个 512² 打包块要 43.6 s（A100）。对照代码：UNet 分支确实拿不到干净图；论文说是逐像素的 MLP 分支里其实有两层 3×3 卷积；训练目标先在黑电平处截断，再裁到 [0,1]；一半训练块被强制取自图像底部。官方代码、权重和 7 个设定共 47.5 GB 的合成噪声都已公开。</p>
+  <div class="post-card__tags"><a class="tag-chip" href="concepts/raw-image.html">raw-image</a> <a class="tag-chip" href="concepts/denoising.html">denoising</a> <a class="tag-chip" href="concepts/data-synthesis.html">data-synthesis</a> <span class="tag-chip tag-chip--more">+3</span></div>
+</article>
 <article class="post-card post-card--paper">
   <div class="post-card__meta">
     <span class="post-card__badge">论文</span>
@@ -124,15 +133,6 @@
   <p class="post-card__tldr">DPED 证明了「手机照 → 单反照」可学，但要靠三脚架拍出像素对齐的配对数据。WESPE 去掉配对：只要一堆源相机照片 + 一堆任意高质量照片（甚至是网上爬的 DIV2K），用 CycleGAN 式的逆映射 F 把内容损失放在输入域（x 与 F(G(x)) 的 VGG 距离），再用两个判别器分别只看「模糊后的颜色」和「灰度纹理」。在 DPED 上 SSIM 接近全监督（iPhone 0.90 vs 0.92），但 PSNR 低 2–4 dB；无参考指标与 Flickr 虚拟评分上反而超过全监督。没有官方代码，本文交叉阅读的是非官方 TensorFlow 实现，其中发现生成器对抗损失疑似写错、颜色判别器去掉了模糊等偏差。</p>
   <div class="post-card__tags"><a class="tag-chip" href="concepts/phone-to-dslr.html">phone-to-dslr</a> <a class="tag-chip" href="concepts/image-enhancement.html">image-enhancement</a> <a class="tag-chip" href="concepts/gan.html">gan</a> <span class="tag-chip tag-chip--more">+3</span></div>
 </article>
-<article class="post-card post-card--paper">
-  <div class="post-card__meta">
-    <span class="post-card__badge">论文</span>
-    <span class="post-card__date"><span class="post-card__added">2026-10-20</span><span class="post-card__extra">约 30 分钟</span></span>
-  </div>
-  <h3 class="post-card__title"><a class="post-card__title-link" href="papers/unprocessing-2018/index.html">Unprocessing：把网上的 sRGB 照片逐步「逆 ISP」回 RAW，造出逼真的去噪训练对</a></h3>
-  <p class="post-card__tldr">Google Research 的 CVPR 2019 工作。真实 RAW 去噪数据难采，合成数据又不像真 RAW，于是作者把一张普通 sRGB 照片按相机 ISP 的反向顺序逐步「解处理」：逆 smoothstep 色调曲线 → 逆 gamma → 乘 sRGB→相机 RGB 的 CCM → 带高光保护地除掉白平衡与数字增益 → 抽成 RGGB 马赛克。在这份伪 RAW 上加按 ISO 联合采样的泊松-高斯（shot/read）噪声得到输入，再把网络输出和真值都过一遍简化正向 ISP 后算 L1。一个 22ms 的普通 U-Net 在 Darmstadt 真实噪声基准上 raw PSNR 48.89 / sRGB PSNR 40.35，相对此前最好的方法误差降低 14%–38%、快 9–18 倍。</p>
-  <div class="post-card__tags"><a class="tag-chip" href="concepts/raw-image.html">raw-image</a> <a class="tag-chip" href="concepts/denoising.html">denoising</a> <a class="tag-chip" href="concepts/data-synthesis.html">data-synthesis</a> <span class="tag-chip tag-chip--more">+5</span></div>
-</article>
 </div>
 <nav class="pager" aria-label="分页">
   <a class="pager__nav" href="papers.html">上一页</a>
@@ -146,6 +146,7 @@
   <a class="pager__item" href="papers-8.html">8</a>
   <a class="pager__item" href="papers-9.html">9</a>
   <a class="pager__item" href="papers-10.html">10</a>
+  <a class="pager__item" href="papers-11.html">11</a>
   <a class="pager__nav" href="papers-3.html">下一页</a>
 </nav>
 </main>
